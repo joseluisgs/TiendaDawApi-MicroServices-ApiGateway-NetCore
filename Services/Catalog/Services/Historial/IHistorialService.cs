@@ -45,5 +45,5 @@ public interface IHistorialService {
     /// </summary>
     /// <param name="productoId">Producto cuyo precio cambia.</param>
     /// <param name="precio">Precio resultante.</param>
-    Task RegistrarPrecioAsync(long productoId, double precio);
+    Task RegistrarPrecioAsync(long productoId, decimal precio);
 }

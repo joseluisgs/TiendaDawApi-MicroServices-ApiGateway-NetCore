@@ -43,7 +43,7 @@ public interface IHistorialService {
     ///     degradado) la toma el consumidor, <b>catalog</b>, con la misma semántica
     ///     que <c>PrecioHistoricoHandler</c> en el monolito.
     /// </summary>
-    Task<UnitResult<DomainError>> RegistrarPrecioAsync(long productoId, double precio);
+    Task<UnitResult<DomainError>> RegistrarPrecioAsync(long productoId, decimal precio);
 
     /// <summary>
     ///     Feed de actividad: últimos productos vistos por un usuario. Una

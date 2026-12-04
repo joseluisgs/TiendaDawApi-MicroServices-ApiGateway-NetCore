@@ -39,7 +39,7 @@ public class PrecioHistoricoHandlerTests {
     public async Task Handle_ProductoCreado_RegistraElPrecioDeNacimiento() {
         await _handler.Handle(new ProductoCreadoNotification(Producto(1299.99m)), CancellationToken.None);
 
-        _historial.Verify(h => h.RegistrarPrecioAsync(7, 1299.99d), Times.Once);
+        _historial.Verify(h => h.RegistrarPrecioAsync(7, 1299.99m), Times.Once);
     }
 
     [Test]
@@ -47,7 +47,7 @@ public class PrecioHistoricoHandlerTests {
         await _handler.Handle(new ProductoActualizadoNotification(
             Producto(999.99m), 1299.99m), CancellationToken.None);
 
-        _historial.Verify(h => h.RegistrarPrecioAsync(7, 999.99d), Times.Once);
+        _historial.Verify(h => h.RegistrarPrecioAsync(7, 999.99m), Times.Once);
     }
 
     [Test]
@@ -56,12 +56,12 @@ public class PrecioHistoricoHandlerTests {
         await _handler.Handle(new ProductoActualizadoNotification(
             Producto(1299.99m), 1299.99m), CancellationToken.None);
 
-        _historial.Verify(h => h.RegistrarPrecioAsync(It.IsAny<long>(), It.IsAny<double>()), Times.Never);
+        _historial.Verify(h => h.RegistrarPrecioAsync(It.IsAny<long>(), It.IsAny<decimal>()), Times.Never);
     }
 
     [Test]
     public async Task Handle_ServicioNoDisponible_NoPropagaLaExcepcion() {
-        _historial.Setup(h => h.RegistrarPrecioAsync(It.IsAny<long>(), It.IsAny<double>()))
+        _historial.Setup(h => h.RegistrarPrecioAsync(It.IsAny<long>(), It.IsAny<decimal>()))
             .ThrowsAsync(new InvalidOperationException("historical caído"));
 
         Func<Task> act = async () => await _handler.Handle(

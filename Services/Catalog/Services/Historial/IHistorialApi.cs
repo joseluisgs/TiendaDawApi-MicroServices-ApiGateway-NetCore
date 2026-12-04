@@ -35,4 +35,4 @@ public interface IHistorialApi {
 public sealed record RegistrarVistaRequest(long UsuarioId, long ProductoId, string NombreProducto);
 
 /// <summary>Cuerpo de la escritura de un punto de precio (lo aporta el dueño del producto).</summary>
-public sealed record RegistrarPrecioRequest(long ProductoId, double Precio);
+public sealed record RegistrarPrecioRequest(long ProductoId, decimal Precio);
