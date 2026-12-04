@@ -75,4 +75,4 @@ public class HistoricalInternalController(IHistorialService service) : Controlle
 public sealed record RegistrarVistaRequest(long UsuarioId, long ProductoId, string NombreProducto);
 
 /// <summary>Cuerpo de escritura de un punto de precio (lo aporta el dueño del producto).</summary>
-public sealed record RegistrarPrecioRequest(long ProductoId, double Precio);
+public sealed record RegistrarPrecioRequest(long ProductoId, decimal Precio);

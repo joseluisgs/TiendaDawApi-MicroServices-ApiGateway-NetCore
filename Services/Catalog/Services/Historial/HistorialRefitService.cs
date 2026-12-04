@@ -74,7 +74,7 @@ public class HistorialRefitService(
     }
 
     /// <inheritdoc />
-    public async Task RegistrarPrecioAsync(long productoId, double precio) {
+    public async Task RegistrarPrecioAsync(long productoId, decimal precio) {
         try {
             // Dual-write al dueño de las series. historical valida y es degradado
             // por sí mismo; aquí solo se asegura el mejor esfuerzo, igual que el

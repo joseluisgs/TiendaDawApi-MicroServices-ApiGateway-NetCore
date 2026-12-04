@@ -59,7 +59,7 @@ public class HistorialService(
     }
 
     /// <inheritdoc />
-    public async Task<UnitResult<DomainError>> RegistrarPrecioAsync(long productoId, double precio) {
+    public async Task<UnitResult<DomainError>> RegistrarPrecioAsync(long productoId, decimal precio) {
         if (productoId <= 0) {
             return UnitResult.Failure<DomainError>(
                 ValidationError.Create("El identificador del producto no es válido"));

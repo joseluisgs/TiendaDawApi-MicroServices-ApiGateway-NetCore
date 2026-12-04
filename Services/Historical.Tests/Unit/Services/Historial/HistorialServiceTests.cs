@@ -31,7 +31,7 @@ public class HistorialServiceTests {
 
     [Test]
     public async Task GetHistorialPrecios_SerieDisponible_DevuelveLaSerieDelRepositorio() {
-        var serie = new List<HistorialPrecioDto> { new(DateTime.UtcNow, 1299.99) };
+        var serie = new List<HistorialPrecioDto> { new(DateTime.UtcNow, 1299.99m) };
         _repository.Setup(r => r.GetHistorialPreciosAsync(1, null, null, 50))
             .ReturnsAsync(serie);
 
@@ -174,20 +174,20 @@ public class HistorialServiceTests {
 
     [Test]
     public async Task RegistrarPrecio_Ok_DevuelveSuccess_YEscribeElPunto() {
-        UnitResult<DomainError> result = await _service.RegistrarPrecioAsync(1, 1299.99);
+        UnitResult<DomainError> result = await _service.RegistrarPrecioAsync(1, 1299.99m);
 
         result.IsSuccess.Should().BeTrue();
         // Dual-write: la escritura pasa por el repositorio (Q-A + Q-C).
-        _repository.Verify(r => r.RegistrarPrecioAsync(1, 1299.99), Times.Once);
+        _repository.Verify(r => r.RegistrarPrecioAsync(1, 1299.99m), Times.Once);
     }
 
     [Test]
     public async Task RegistrarPrecio_ProductoIdInvalido_DevuelveValidationError_NoEscribe() {
-        UnitResult<DomainError> result = await _service.RegistrarPrecioAsync(0, 1299.99);
+        UnitResult<DomainError> result = await _service.RegistrarPrecioAsync(0, 1299.99m);
 
         result.IsFailure.Should().BeTrue();
         result.Error.Should().BeOfType<ValidationError>();
-        _repository.Verify(r => r.RegistrarPrecioAsync(It.IsAny<long>(), It.IsAny<double>()), Times.Never);
+        _repository.Verify(r => r.RegistrarPrecioAsync(It.IsAny<long>(), It.IsAny<decimal>()), Times.Never);
     }
 
     [Test]
@@ -196,17 +196,17 @@ public class HistorialServiceTests {
 
         result.IsFailure.Should().BeTrue();
         result.Error.Should().BeOfType<ValidationError>();
-        _repository.Verify(r => r.RegistrarPrecioAsync(It.IsAny<long>(), It.IsAny<double>()), Times.Never);
+        _repository.Verify(r => r.RegistrarPrecioAsync(It.IsAny<long>(), It.IsAny<decimal>()), Times.Never);
     }
 
     [Test]
     public async Task RegistrarPrecio_CassandraCaida_NoLanza_DevuelveSuccess() {
         // Degradado igual que PrecioHistoricoHandler del monolito: el alta o el
         // cambio de precio del consumidor NUNCA debe fallar por Cassandra.
-        _repository.Setup(r => r.RegistrarPrecioAsync(It.IsAny<long>(), It.IsAny<double>()))
+        _repository.Setup(r => r.RegistrarPrecioAsync(It.IsAny<long>(), It.IsAny<decimal>()))
             .ThrowsAsync(new InvalidOperationException("Nodo caído"));
 
-        Func<Task<UnitResult<DomainError>>> act = async () => await _service.RegistrarPrecioAsync(1, 1299.99);
+        Func<Task<UnitResult<DomainError>>> act = async () => await _service.RegistrarPrecioAsync(1, 1299.99m);
         AndWhichConstraint<GenericAsyncFunctionAssertions<UnitResult<DomainError>>, UnitResult<DomainError>> result =
             await act.Should().NotThrowAsync();
 

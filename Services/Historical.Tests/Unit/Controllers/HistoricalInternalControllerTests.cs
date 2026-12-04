@@ -54,7 +54,7 @@ public class HistoricalInternalControllerTests {
 
     [Test]
     public async Task GetHistorial_SerieDisponible_Devuelve200ConLaSerie() {
-        var serie = new List<HistorialPrecioDto> { new(DateTime.UtcNow, 1299.99) };
+        var serie = new List<HistorialPrecioDto> { new(DateTime.UtcNow, 1299.99m) };
         _service.Setup(s => s.GetHistorialPreciosAsync(1, null, null, 50))
             .ReturnsAsync(Result.Success<IReadOnlyList<HistorialPrecioDto>, DomainError>(serie));
 
@@ -110,18 +110,18 @@ public class HistoricalInternalControllerTests {
 
     [Test]
     public async Task RegistrarPrecio_Ok_Devuelve204() {
-        _service.Setup(s => s.RegistrarPrecioAsync(1, 1299.99))
+        _service.Setup(s => s.RegistrarPrecioAsync(1, 1299.99m))
             .ReturnsAsync(UnitResult.Success<DomainError>());
 
-        IActionResult result = await _controller.RegistrarPrecio(new RegistrarPrecioRequest(1, 1299.99));
+        IActionResult result = await _controller.RegistrarPrecio(new RegistrarPrecioRequest(1, 1299.99m));
 
         result.Should().BeOfType<NoContentResult>();
-        _service.Verify(s => s.RegistrarPrecioAsync(1, 1299.99), Times.Once);
+        _service.Verify(s => s.RegistrarPrecioAsync(1, 1299.99m), Times.Once);
     }
 
     [Test]
     public async Task RegistrarPrecio_PrecioNegativo_Devuelve400() {
-        _service.Setup(s => s.RegistrarPrecioAsync(It.IsAny<long>(), It.IsAny<double>()))
+        _service.Setup(s => s.RegistrarPrecioAsync(It.IsAny<long>(), It.IsAny<decimal>()))
             .ReturnsAsync(UnitResult.Failure<DomainError>(
                 ValidationError.Create("El precio no puede ser negativo")));
 
